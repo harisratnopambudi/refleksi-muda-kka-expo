@@ -70,6 +70,57 @@ window.Cert = (function () {
     ctx.restore();
   }
 
+  function rgba(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+
+  /* motif jalur sirkuit di sudut (tema koding), sx/sy = arah ke dalam */
+  function circuit(ctx, ox, oy, sx, sy, k) {
+    const paths = [
+      [[0, 70], [150, 70], [200, 120], [330, 120]],
+      [[0, 120], [90, 120], [150, 180], [150, 260]],
+      [[70, 0], [70, 110], [120, 160]],
+      [[130, 0], [130, 40], [190, 40], [240, 90], [420, 90]],
+      [[0, 200], [60, 200], [100, 240], [100, 330]],
+      [[220, 0], [220, 20], [300, 20], [340, 60], [520, 60]],
+      [[0, 280], [40, 320], [40, 420]]
+    ];
+    ctx.save();
+    ctx.lineWidth = 3.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    paths.forEach((p, i) => {
+      const col = rgba(STAND[i % STAND.length], 0.22);
+      ctx.strokeStyle = col; ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      p.forEach(([x, y], j) => { const X = ox + sx * x * k, Y = oy + sy * y * k; j ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+      ctx.stroke();
+      const [ex, ey] = p[p.length - 1];
+      ctx.beginPath(); ctx.arc(ox + sx * ex * k, oy + sy * ey * k, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function background(ctx) {
+    // kertas
+    ctx.fillStyle = "#FCFBF7"; ctx.fillRect(88, 88, W - 176, H - 176);
+    // pola titik halus
+    ctx.fillStyle = "rgba(31,36,51,0.055)";
+    for (let y = 112; y < H - 100; y += 30) for (let x = 112; x < W - 100; x += 30) {
+      ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+    }
+    // cincin besar samar di belakang nama
+    ctx.save(); ctx.lineCap = "round"; ctx.lineWidth = 34;
+    for (let i = 0; i < 6; i++) {
+      const a0 = (-90 + i * 60 + 3) * Math.PI / 180, a1 = (-90 + (i + 1) * 60 - 3) * Math.PI / 180;
+      ctx.strokeStyle = rgba(STAND[i], 0.055);
+      ctx.beginPath(); ctx.arc(W / 2, 700, 430, a0, a1); ctx.stroke();
+    }
+    ctx.restore();
+    // sirkuit di sudut kiri atas dan kanan bawah
+    circuit(ctx, 88, 88, 1, 1, 0.6);
+    circuit(ctx, W - 88, H - 88, -1, -1, 0.6);
+  }
+
   /* data: {nama, instansi, jabatan, nomor} ; cfg: APP_CONFIG */
   async function render(data, cfg) {
     await ensureFonts();
@@ -89,6 +140,7 @@ window.Cert = (function () {
     const seg = W / 6;
     STAND.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * seg, 0, seg + 1, 22); ctx.fillRect(i * seg, H - 22, seg + 1, 22); });
     ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(70, 70, W - 140, H - 140);
+    if (S.latar !== false) background(ctx);
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(88, 88, W - 176, H - 176);
 
     // deretan logo di tengah atas (atau lambang acara bila tidak ada logo)

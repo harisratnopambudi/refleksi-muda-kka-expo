@@ -41,6 +41,7 @@ window.APP_CONFIG = {
       { src: "assets/logo-merdeka.png", tinggi: 54 }
     ],
     jarakLogo: 44,
+    latar: true,           // false = sertifikat polos tanpa motif latar
 
     penandatangan: [
       {
