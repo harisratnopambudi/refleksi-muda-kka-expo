@@ -19,7 +19,7 @@ window.APP_CONFIG = {
   acara: {
     nama: "Muda KKA Expo",
     subjudul: "Pameran Interaktif Pengimbasan Pembelajaran Mendalam serta Koding dan Kecerdasan Artifisial",
-    penyelenggara: "SDS Plus 2 Almuhajirin",
+    penyelenggara: "SDS PLUS 2 ALMUHAJIRIN",
     kota: "Purwakarta",
     tanggal: "2 Desember 2026"
   },
@@ -46,7 +46,7 @@ window.APP_CONFIG = {
     penandatangan: [
       {
         keterangan: "Mengetahui,",
-        jabatan: "Kepala SDS Plus 2 Almuhajirin",
+        jabatan: "Kepala SDS PLUS 2 ALMUHAJIRIN",
         nama: "Hj. Lia Yulindaria, S.P., S.Pd., M.Pd.",
         nip: "NIY 07699114",     // opsional; kosongkan bila tidak ada
         ttd: "assets/ttd-kepsek.png"                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
