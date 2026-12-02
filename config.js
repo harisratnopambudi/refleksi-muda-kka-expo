@@ -63,9 +63,9 @@ window.APP_CONFIG = {
 
   /* 4. FORMULIR */
   sekolah: [
-    "SDN Ekologi", "SDN Ciseureuh 5", "SDN Ciseureuh 6", "SDN Ciseureuh 7",
-    "SDN Ciseureuh 9", "SDN Citalang 1", "SDN Citalang 2", "SDN 1 Cikumpay",
-    "SD Al Hikam", "SDN Salam Mulya", "SDN 2 Cimahi", "SDN 2 Tanjungsari"
+    "SDN Ekologi Kahuripan Padjajaran", "SDN 5 Ciseureuh", "SDN 6 Ciseureuh", "SDN 7 Ciseureuh",
+    "SDN 9 Ciseureuh", "SDN 1 Citalang", "SDN 2 Citalang", "SD Negeri 1 Cikumpay",
+    "SDS IT Al Hikam", "SDN Salammulya", "SD Negeri 2 Cimahi", "SD Negeri 2 Tanjung Sari"
   ],
   jabatan: ["Kepala Sekolah", "Guru", "Lainnya"],
   pertanyaan: [
