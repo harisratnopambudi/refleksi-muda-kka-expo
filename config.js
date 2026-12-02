@@ -7,12 +7,12 @@ window.APP_CONFIG = {
      Salin dari Firebase Console > Project settings > General > Your apps > SDK setup (Config).
      Selama apiKey masih kosong, web berjalan dalam MODE DEMO (data tidak disimpan). */
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyB_g5Tddr6hZayhcETMKRpP9AHu9dfc21U",
+    authDomain: "muda-kka-expo.firebaseapp.com",
+    projectId: "muda-kka-expo",
+    storageBucket: "muda-kka-expo.firebasestorage.app",
+    messagingSenderId: "461935194126",
+    appId: "1:461935194126:web:cd32c6b930e3c0ba900c5f"
   },
 
   /* 2. DATA ACARA */
