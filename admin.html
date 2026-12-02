@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rekap Refleksi · Panitia Muda KKA Expo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<main class="wrap wide">
+  <header class="hero">
+    <div class="kicker">Khusus panitia</div>
+    <h1>Rekap Refleksi Peserta</h1>
+    <p class="lead" id="sub"></p>
+  </header>
+
+  <div id="demoNotice" class="notice warn hidden">
+    <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <span>Firebase belum diatur di <code>config.js</code>. Halaman rekap aktif setelah konfigurasi diisi.</span>
+  </div>
+
+  <!-- LOGIN -->
+  <form id="login" class="card hidden" style="max-width:420px" novalidate>
+    <h2>Masuk panitia</h2>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="username"></div>
+    <div class="field"><label for="pass">Kata sandi</label><input type="password" id="pass" autocomplete="current-password"></div>
+    <div class="err" id="e_login"></div>
+    <div class="actions"><button class="btn block" type="submit" id="loginBtn">Masuk</button></div>
+  </form>
+
+  <!-- DASBOR -->
+  <section id="dash" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="v" id="sTotal">0</div><div class="k">Refleksi masuk</div></div>
+      <div class="stat"><div class="v" id="sSekolah">0</div><div class="k">Sekolah terwakili</div></div>
+      <div class="stat"><div class="v" id="sRating">–</div><div class="k">Rata-rata penilaian (1–5)</div></div>
+      <div class="stat"><div class="v" id="sBelum">0</div><div class="k">Sekolah undangan belum mengisi</div></div>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="cari" placeholder="Cari nama atau instansi" aria-label="Cari">
+      <button class="btn secondary" type="button" id="reload">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Muat ulang</button>
+      <button class="btn" type="button" id="csv">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh CSV (Excel)</button>
+      <button class="btn secondary" type="button" id="logout">Keluar</button>
+    </div>
+    <div class="notice info" id="belumBox" style="display:none"></div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>No. Sertifikat</th><th>Nama</th><th>Instansi</th><th>Jabatan</th><th>Nilai</th><th>Waktu</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/cert.js"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  let data = [];
+  $("sub").textContent = `${C.acara.nama} · ${C.acara.tanggal}`;
+
+  if (DB.demo) { $("demoNotice").classList.remove("hidden"); return; }
+  const auth = DB.auth();
+
+  auth.onAuthStateChanged((u) => {
+    $("login").classList.toggle("hidden", !!u);
+    $("dash").classList.toggle("hidden", !u);
+    if (u) load();
+  });
+
+  $("login").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("e_login").textContent = "";
+    $("loginBtn").disabled = true;
+    try { await auth.signInWithEmailAndPassword($("email").value.trim(), $("pass").value); }
+    catch (err) { $("e_login").textContent = "Email atau kata sandi salah."; }
+    finally { $("loginBtn").disabled = false; }
+  });
+  $("logout").addEventListener("click", () => auth.signOut());
+  $("reload").addEventListener("click", load);
+  $("cari").addEventListener("input", render);
+
+  async function load() {
+    $("rows").innerHTML = '<tr><td colspan="7">Memuat...</td></tr>';
+    try { data = await DB.listReflections(); render(); }
+    catch (err) { console.error(err); $("rows").innerHTML = '<tr><td colspan="7">Gagal memuat data. Pastikan akun ini sudah diizinkan di aturan Firestore.</td></tr>'; }
+  }
+
+  function fmt(ts) {
+    if (!ts || !ts.toDate) return "";
+    return ts.toDate().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function td(text) { const t = document.createElement("td"); t.textContent = text == null ? "" : text; return t; }
+
+  function render() {
+    const q = $("cari").value.trim().toLowerCase();
+    const list = data.filter((d) => !q || (d.nama + " " + d.instansi).toLowerCase().includes(q));
+    // statistik
+    const sekolahIsi = new Set(data.map((d) => d.instansi));
+    const belum = C.sekolah.filter((s) => !sekolahIsi.has(s));
+    $("sTotal").textContent = data.length;
+    $("sSekolah").textContent = sekolahIsi.size;
+    $("sRating").textContent = data.length ? (data.reduce((a, d) => a + (d.rating || 0), 0) / data.length).toFixed(2).replace(".", ",") : "–";
+    $("sBelum").textContent = belum.length;
+    $("belumBox").style.display = belum.length && data.length ? "flex" : "none";
+    $("belumBox").textContent = "Belum mengisi: " + belum.join(", ");
+
+    const tb = $("rows"); tb.innerHTML = "";
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="7">Belum ada data.</td></tr>'; return; }
+    list.forEach((d) => {
+      const tr = document.createElement("tr");
+      [d.nomor, d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt)].forEach((v) => tr.appendChild(td(v)));
+      const act = document.createElement("td");
+      act.style.whiteSpace = "nowrap";
+      const bView = document.createElement("button"); bView.className = "icon-btn"; bView.type = "button";
+      bView.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Refleksi';
+      const bCert = document.createElement("button"); bCert.className = "icon-btn"; bCert.type = "button";
+      bCert.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Sertifikat';
+      act.append(bView, " ", bCert); tr.appendChild(act);
+      const det = document.createElement("tr"); det.className = "detail hidden";
+      const dc = document.createElement("td"); dc.colSpan = 7;
+      (d.jawaban || []).forEach((j) => {
+        const p = document.createElement("p"); p.className = "qa";
+        const b = document.createElement("b"); b.textContent = j.pertanyaan;
+        p.append(b, document.createTextNode(j.jawaban)); dc.appendChild(p);
+      });
+      det.appendChild(dc);
+      bView.addEventListener("click", () => det.classList.toggle("hidden"));
+      bCert.addEventListener("click", async () => {
+        bCert.disabled = true;
+        const cv = await Cert.render(d, C); Cert.downloadPDF(cv, d.nama);
+        bCert.disabled = false;
+      });
+      tb.append(tr, det);
+    });
+  }
+
+  $("csv").addEventListener("click", () => {
+    const head = ["No. Sertifikat", "Nama", "Instansi", "Jabatan", "Nilai", "Waktu", ...C.pertanyaan];
+    const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [head.map(esc).join(";")];
+    data.slice().reverse().forEach((d) => {
+      const ans = C.pertanyaan.map((q, i) => (d.jawaban && d.jawaban[i] ? d.jawaban[i].jawaban : ""));
+      lines.push([d.nomor, d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt), ...ans].map(esc).join(";"));
+    });
+    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "Rekap_Refleksi_Muda_KKA_Expo.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>

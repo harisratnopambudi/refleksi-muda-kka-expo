@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refleksi &amp; E-Sertifikat · Muda KKA Expo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Stand 6 · Reflection &amp; Future Space</div>
+    <h1 id="title">Refleksi Muda KKA Expo</h1>
+    <p class="lead">Terima kasih telah berkunjung. Isi refleksi singkat berikut, lalu unduh e-sertifikat atas nama Bapak/Ibu.</p>
+  </header>
+
+  <div id="demoNotice" class="notice warn hidden">
+    <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <span><b>Mode demo.</b> Firebase belum diatur di <code>config.js</code>, jadi isian tidak disimpan. Sertifikat tetap bisa dicoba.</span>
+  </div>
+
+  <div id="returning" class="notice info hidden">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    <span>Bapak/Ibu sudah mengisi refleksi sebagai <b id="retName"></b>.
+      <button type="button" id="retShow" class="icon-btn" style="margin-left:6px">Lihat sertifikat</button></span>
+  </div>
+
+  <!-- FORMULIR -->
+  <form id="form" novalidate>
+    <section class="card">
+      <h2><span class="step">1</span>Identitas</h2>
+      <div class="field">
+        <label for="nama">Nama lengkap dan gelar</label>
+        <span class="hint">Ditulis persis seperti yang ingin tercantum di sertifikat.</span>
+        <input type="text" id="nama" name="nama" autocomplete="name" maxlength="80" placeholder="Contoh: Siti Aminah, S.Pd.">
+        <div class="err" id="e_nama"></div>
+      </div>
+      <div class="field">
+        <label for="instansi">Instansi / sekolah</label>
+        <select id="instansi" name="instansi"></select>
+        <input type="text" id="instansiLain" class="hidden" maxlength="80" placeholder="Tulis nama instansi" aria-label="Nama instansi lainnya">
+        <div class="err" id="e_instansi"></div>
+      </div>
+      <div class="field">
+        <span class="label" id="lblJabatan">Jabatan</span>
+        <div class="pills" id="jabatan" role="radiogroup" aria-labelledby="lblJabatan"></div>
+        <div class="err" id="e_jabatan"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span>Refleksi</h2>
+      <div class="field">
+        <span class="label" id="lblRating">Secara keseluruhan, seberapa bermanfaat Muda KKA Expo bagi Bapak/Ibu?</span>
+        <div class="stars" id="stars" role="radiogroup" aria-labelledby="lblRating"></div>
+        <div class="err" id="e_rating"></div>
+      </div>
+      <div id="questions"></div>
+    </section>
+
+    <div class="err" id="e_submit" style="margin-top:12px"></div>
+    <div class="actions">
+      <button type="submit" class="btn green block" id="submitBtn">
+        <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+        Kirim refleksi dan buat sertifikat
+      </button>
+    </div>
+  </form>
+
+  <!-- HASIL -->
+  <section id="result" class="card hidden" aria-live="polite">
+    <div class="notice ok" style="margin-top:0">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+      <span><b>Terima kasih, refleksi sudah terkirim.</b> E-sertifikat Bapak/Ibu siap diunduh.</span>
+    </div>
+    <img id="certImg" class="cert-preview" alt="Pratinjau e-sertifikat">
+    <div class="actions">
+      <button type="button" class="btn" id="dlPdf">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh PDF
+      </button>
+      <button type="button" class="btn secondary" id="dlPng">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Unduh gambar (PNG)
+      </button>
+      <button type="button" class="btn secondary" id="again">Isi untuk orang lain</button>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/cert.js"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const STORE = "mke_sertifikat";
+  let rating = 0, canvas = null, current = null;
+
+  // --- isi elemen dinamis
+  $("title").textContent = "Refleksi " + C.acara.nama;
+  $("foot").textContent = `${C.acara.nama} · ${C.acara.penyelenggara} · ${C.acara.tanggal}`;
+  if (DB.demo) $("demoNotice").classList.remove("hidden");
+
+  const sel = $("instansi");
+  sel.add(new Option("Pilih sekolah", "", true, true)); sel.options[0].disabled = true;
+  C.sekolah.forEach((s) => sel.add(new Option(s, s)));
+  sel.add(new Option("Lainnya", "__lain"));
+  sel.addEventListener("change", () => $("instansiLain").classList.toggle("hidden", sel.value !== "__lain"));
+
+  C.jabatan.forEach((j, i) => {
+    const l = document.createElement("label"); l.className = "pill";
+    l.innerHTML = `<input type="radio" name="jabatan" value=""><span></span>`;
+    l.querySelector("input").value = j; l.querySelector("span").textContent = j;
+    $("jabatan").appendChild(l);
+  });
+
+  const starSvg = '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "star"; b.innerHTML = starSvg;
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.setAttribute("aria-label", i + " dari 5");
+    b.addEventListener("click", () => setRating(i));
+    $("stars").appendChild(b);
+  }
+  function setRating(v) {
+    rating = v;
+    [...$("stars").children].forEach((b, i) => { b.classList.toggle("on", i < v); b.setAttribute("aria-checked", i + 1 === v ? "true" : "false"); });
+    $("e_rating").textContent = "";
+  }
+
+  C.pertanyaan.forEach((q, i) => {
+    const f = document.createElement("div"); f.className = "field";
+    f.innerHTML = `<label for="q${i}"></label><textarea id="q${i}" maxlength="1000"></textarea><div class="err" id="e_q${i}"></div>`;
+    f.querySelector("label").textContent = `${i + 1}. ${q}`;
+    $("questions").appendChild(f);
+  });
+
+  // --- hapus pesan galat saat diperbaiki
+  document.querySelectorAll("#form input, #form select, #form textarea").forEach((el) => {
+    const clear = () => {
+      el.classList.remove("invalid");
+      const f = el.closest(".field"); const e = f && f.querySelector(".err");
+      if (e) e.textContent = "";
+    };
+    el.addEventListener("input", clear); el.addEventListener("change", clear);
+  });
+
+  // --- kunjungan ulang
+  function getSaved() { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } }
+  const saved = getSaved();
+  if (saved && saved.nama) {
+    $("returning").classList.remove("hidden");
+    $("retName").textContent = saved.nama;
+    $("retShow").addEventListener("click", () => showResult(saved));
+  }
+
+  // --- validasi
+  function setErr(id, msg, el) { $(id).textContent = msg; if (el) el.classList.toggle("invalid", !!msg); return !msg; }
+  function validate() {
+    let ok = true, first = null;
+    const nama = $("nama").value.trim().replace(/\s+/g, " ");
+    if (!setErr("e_nama", nama.length < 3 ? "Nama wajib diisi." : "", $("nama"))) { ok = false; first = first || $("nama"); }
+    let inst = sel.value === "__lain" ? $("instansiLain").value.trim() : sel.value;
+    if (!setErr("e_instansi", !inst ? "Pilih atau tulis nama instansi." : "", sel.value === "__lain" ? $("instansiLain") : sel)) { ok = false; first = first || sel; }
+    const jab = (document.querySelector('input[name="jabatan"]:checked') || {}).value || "";
+    if (!setErr("e_jabatan", !jab ? "Pilih jabatan." : "")) { ok = false; first = first || $("jabatan").querySelector("input"); }
+    if (!setErr("e_rating", !rating ? "Beri penilaian 1–5." : "")) { ok = false; first = first || $("stars").firstChild; }
+    const jawaban = C.pertanyaan.map((q, i) => {
+      const el = $("q" + i), v = el.value.trim();
+      if (!setErr("e_q" + i, v.length < C.minimalKarakterJawaban ? `Mohon isi minimal ${C.minimalKarakterJawaban} karakter.` : "", el)) { ok = false; first = first || el; }
+      return { pertanyaan: q, jawaban: v };
+    });
+    if (first) first.focus();
+    return ok ? { nama, instansi: inst, jabatan: jab, rating, jawaban } : null;
+  }
+
+  // --- kirim
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("e_submit").textContent = "";
+    const entry = validate();
+    if (!entry) return;
+    const btn = $("submitBtn"); btn.disabled = true; btn.lastChild.textContent = " Mengirim...";
+    try {
+      const res = await DB.saveReflection({ ...entry, userAgent: navigator.userAgent.slice(0, 160) });
+      const data = { nama: entry.nama, instansi: entry.instansi, jabatan: entry.jabatan, nomor: res.nomor };
+      try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e2) {}
+      await showResult(data);
+    } catch (err) {
+      console.error(err);
+      $("e_submit").textContent = "Gagal mengirim. Periksa koneksi internet lalu coba lagi.";
+    } finally {
+      btn.disabled = false; btn.lastChild.textContent = " Kirim refleksi dan buat sertifikat";
+    }
+  });
+
+  async function showResult(data) {
+    current = data;
+    canvas = await Cert.render(data, C);
+    $("certImg").src = canvas.toDataURL("image/jpeg", 0.85);
+    $("form").classList.add("hidden"); $("returning").classList.add("hidden");
+    $("result").classList.remove("hidden");
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("dlPdf").addEventListener("click", () => Cert.downloadPDF(canvas, current.nama));
+  $("dlPng").addEventListener("click", () => Cert.downloadPNG(canvas, current.nama));
+  $("again").addEventListener("click", () => {
+    $("form").reset(); setRating(0); $("e_rating").textContent = "";
+    $("instansiLain").classList.add("hidden");
+    $("result").classList.add("hidden"); $("form").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
