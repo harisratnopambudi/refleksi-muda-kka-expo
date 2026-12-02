@@ -70,10 +70,11 @@ window.Cert = (function () {
     ctx.restore();
   }
 
-  function drawLogo(ctx, img, x, y, maxH, align) {
+  function drawLogo(ctx, img, x, cy, maxH, maxW, align) {
     if (!img) return;
-    const h = maxH, w = img.width * (h / img.height);
-    ctx.drawImage(img, align === "right" ? x - w : x, y, w, h);
+    let h = maxH, w = img.width * (h / img.height);
+    if (w > maxW) { w = maxW; h = img.height * (w / img.width); }
+    ctx.drawImage(img, align === "right" ? x - w : x, cy - h / 2, w, h);
   }
 
   /* data: {nama, instansi, jabatan, nomor} ; cfg: APP_CONFIG */
@@ -97,8 +98,8 @@ window.Cert = (function () {
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(88, 88, W - 176, H - 176);
 
     // logo + lambang
-    drawLogo(ctx, logoL, 150, 140, 120, "left");
-    drawLogo(ctx, logoR, W - 150, 140, 120, "right");
+    drawLogo(ctx, logoL, 150, 205, S.logoKiriTinggi || 100, 640, "left");
+    drawLogo(ctx, logoR, W - 150, 205, S.logoKananTinggi || 80, 640, "right");
     emblem(ctx, W / 2, 205, 68);
 
     // judul

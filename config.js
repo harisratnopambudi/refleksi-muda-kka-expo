@@ -33,8 +33,10 @@ window.APP_CONFIG = {
     isi: "atas partisipasinya dalam kegiatan {acara}: {subjudul}, yang diselenggarakan oleh {penyelenggara} pada {tanggal}.",
 
     // Logo opsional (letakkan file di folder assets/). Kosongkan "" bila tidak dipakai.
-    logoKiri: "",   // contoh: "assets/logo-sekolah.png"
-    logoKanan: "",  // contoh: "assets/logo-kemendikdasmen.png"
+    logoKiri: "assets/logo-kemendikdasmen-bbgtk.png",
+    logoKanan: "assets/logo-merdeka.png",
+    logoKiriTinggi: 100,   // tinggi logo di sertifikat (px, kanvas 2000 x 1414)
+    logoKananTinggi: 80,
 
     penandatangan: [
       {
