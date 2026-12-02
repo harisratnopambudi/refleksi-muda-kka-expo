@@ -21,7 +21,7 @@ window.APP_CONFIG = {
     subjudul: "Pameran Interaktif Pengimbasan Pembelajaran Mendalam serta Koding dan Kecerdasan Artifisial",
     penyelenggara: "SDS PLUS 2 ALMUHAJIRIN",
     kota: "Purwakarta",
-    tanggal: "2 Desember 2026"
+    tanggal: "9 Desember 2026"
   },
 
   /* 3. SERTIFIKAT */
@@ -52,7 +52,7 @@ window.APP_CONFIG = {
         ttd: "assets/ttd-kepsek.png"                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
       },
       {
-        keterangan: "Purwakarta, 2 Desember 2026",
+        keterangan: "Purwakarta, 9 Desember 2026",
         jabatan: "Ketua Panitia",
         nama: "N. Sri Nurpikawati, S.Pd.",
         nip: "NIY 13699373",
