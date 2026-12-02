@@ -37,13 +37,15 @@ window.APP_CONFIG = {
     logo: [
       { src: "assets/logo-yayasan.png", tinggi: 72 },
       { src: "assets/logo-sekolah.png", tinggi: 72 },
-      { pemisah: true, tinggi: 64 },
+      { pemisah: true, tinggi: 50 },
       { src: "assets/logo-kemendikdasmen-bbgtk.png", tinggi: 62 },
-      { pemisah: true, tinggi: 64 },
+      { pemisah: true, tinggi: 50 },
       { src: "assets/logo-merdeka.png", tinggi: 54 }
     ],
     jarakLogo: 36,
-    warnaPemisah: "#034DD0",  // warna garis pemisah antarlogo
+    // garis pemisah dibuat sama persis dengan garis di logo Merdeka (tinggi 93% logo, tebal ±4%, warna #044CCC)
+    warnaPemisah: "#044CCC",
+    tebalPemisah: 2.2,
     latar: true,           // false = sertifikat polos tanpa motif latar
 
     penandatangan: [

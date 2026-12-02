@@ -146,11 +146,11 @@ window.Cert = (function () {
 
     // deretan logo di tengah atas (atau lambang acara bila tidak ada logo)
     if (logos.some((l) => !l.sep)) {
-      const gap = S.jarakLogo || 44, cy = 190, SEP_W = 4;
+      const gap = S.jarakLogo || 44, cy = 190, SEP_W = S.tebalPemisah || 2.2;
       const ws = logos.map((l) => l.sep ? SEP_W : l.im.width * (l.h / l.im.height));
       let x = W / 2 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2;
       logos.forEach((l, k) => {
-        if (l.sep) { ctx.fillStyle = S.warnaPemisah || "#034DD0"; ctx.fillRect(x, cy - l.h / 2, SEP_W, l.h); }
+        if (l.sep) { ctx.fillStyle = S.warnaPemisah || "#044CCC"; ctx.fillRect(x, cy - l.h / 2, SEP_W, l.h); }
         else ctx.drawImage(l.im, x, cy - l.h / 2, ws[k], l.h);
         x += ws[k] + gap;
       });
