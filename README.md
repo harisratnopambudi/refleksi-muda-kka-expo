@@ -40,3 +40,15 @@ Selama `firebase.apiKey` di `config.js` masih kosong, web berjalan dalam **mode 
 - Peserta yang membuka ulang web di HP yang sama bisa mengunduh lagi sertifikatnya (tersimpan di perangkat).
 - Bila peserta kehilangan sertifikat, panitia bisa mengunduh ulang dari `admin.html` (tombol **Sertifikat**).
 - CSV memakai pemisah titik koma (`;`) agar langsung rapi saat dibuka di Excel berbahasa Indonesia.
+
+## Domain
+
+Situs dilayani GitHub Pages di **https://expo.sdplus2almuhajirin.sch.id/** (file `CNAME`).
+
+Di pengelola DNS domain sekolah, tambahkan record:
+
+| Tipe  | Nama   | Nilai                          |
+|-------|--------|--------------------------------|
+| CNAME | `expo` | `harisratnopambudi.github.io.` |
+
+Setelah DNS aktif, centang **Enforce HTTPS** di Settings → Pages, lalu tambahkan `expo.sdplus2almuhajirin.sch.id` di Firebase **Authentication → Settings → Authorized domains**.
