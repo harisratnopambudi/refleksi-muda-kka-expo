@@ -81,9 +81,12 @@ window.Cert = (function () {
   async function render(data, cfg) {
     await ensureFonts();
     const A = cfg.acara, S = cfg.sertifikat;
-    const [logoL, logoR, ...ttds] = await Promise.all([
-      loadImg(S.logoKiri), loadImg(S.logoKanan), ...S.penandatangan.map((p) => loadImg(p.ttd))
+    const tengahSrc = S.logoTengah || [];
+    const [logoL, logoR, ...rest] = await Promise.all([
+      loadImg(S.logoKiri), loadImg(S.logoKanan), ...tengahSrc.map(loadImg), ...S.penandatangan.map((p) => loadImg(p.ttd))
     ]);
+    const logoMid = rest.slice(0, tengahSrc.length).filter(Boolean);
+    const ttds = rest.slice(tengahSrc.length);
 
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -100,7 +103,14 @@ window.Cert = (function () {
     // logo + lambang
     drawLogo(ctx, logoL, 150, 205, S.logoKiriTinggi || 100, 640, "left");
     drawLogo(ctx, logoR, W - 150, 205, S.logoKananTinggi || 80, 640, "right");
-    emblem(ctx, W / 2, 205, 68);
+    if (logoMid.length) {
+      const h = S.logoTengahTinggi || 130, gap = 36;
+      const ws = logoMid.map((im) => im.width * (h / im.height));
+      let x = W / 2 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2;
+      logoMid.forEach((im, i) => { ctx.drawImage(im, x, 205 - h / 2, ws[i], h); x += ws[i] + gap; });
+    } else {
+      emblem(ctx, W / 2, 205, 68);
+    }
 
     // judul
     ctx.fillStyle = INK; ctx.font = `800 92px ${SANS}`;

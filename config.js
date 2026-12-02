@@ -35,6 +35,9 @@ window.APP_CONFIG = {
     // Logo opsional (letakkan file di folder assets/). Kosongkan "" bila tidak dipakai.
     logoKiri: "assets/logo-kemendikdasmen-bbgtk.png",
     logoKanan: "assets/logo-merdeka.png",
+    // Logo di tengah atas (urut kiri ke kanan). Kosongkan [] untuk memakai lambang Muda KKA Expo.
+    logoTengah: ["assets/logo-yayasan.png", "assets/logo-sekolah.png"],
+    logoTengahTinggi: 130,
     logoKiriTinggi: 100,   // tinggi logo di sertifikat (px, kanvas 2000 x 1414)
     logoKananTinggi: 80,
 
