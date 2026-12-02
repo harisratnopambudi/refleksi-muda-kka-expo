@@ -46,15 +46,15 @@ window.APP_CONFIG = {
       {
         keterangan: "Mengetahui,",
         jabatan: "Kepala SDS Plus 2 Al-Muhajirin",
-        nama: "[Nama Kepala Sekolah]",
-        nip: "",                 // opsional, contoh "NIP. 1980..." ; kosongkan bila tidak ada
+        nama: "Hj. Lia Yulindaria, S.P., S.Pd., M.Pd.",
+        nip: "NIY 07699114",     // opsional; kosongkan bila tidak ada
         ttd: ""                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
       },
       {
         keterangan: "Purwakarta, 2 Desember 2026",
         jabatan: "Ketua Panitia",
         nama: "N. Sri Nurpikawati, S.Pd.",
-        nip: "",
+        nip: "NIY 13699373",
         ttd: ""
       }
     ]

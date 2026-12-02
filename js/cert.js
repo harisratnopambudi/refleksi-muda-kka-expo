@@ -132,7 +132,7 @@ window.Cert = (function () {
 
     // tanda tangan
     const n = S.penandatangan.length;
-    const top = 1072;
+    const top = 1052;
     S.penandatangan.forEach((p, i) => {
       const cx = n === 1 ? W / 2 : 520 + i * ((W - 1040) / (n - 1));
       ctx.fillStyle = INK; ctx.font = `400 28px ${SANS}`;
