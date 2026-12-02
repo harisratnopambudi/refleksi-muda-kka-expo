@@ -32,14 +32,15 @@ window.APP_CONFIG = {
     // Kalimat isi. {acara}, {subjudul}, {penyelenggara}, {tanggal} diganti otomatis.
     isi: "atas partisipasinya dalam kegiatan {acara}: {subjudul}, yang diselenggarakan oleh {penyelenggara} pada {tanggal}.",
 
-    // Logo opsional (letakkan file di folder assets/). Kosongkan "" bila tidak dipakai.
-    logoKiri: "assets/logo-kemendikdasmen-bbgtk.png",
-    logoKanan: "assets/logo-merdeka.png",
-    // Logo di tengah atas (urut kiri ke kanan). Kosongkan [] untuk memakai lambang Muda KKA Expo.
-    logoTengah: ["assets/logo-yayasan.png", "assets/logo-sekolah.png"],
-    logoTengahTinggi: 130,
-    logoKiriTinggi: 100,   // tinggi logo di sertifikat (px, kanvas 2000 x 1414)
-    logoKananTinggi: 80,
+    // Logo berderet di tengah atas, urut kiri ke kanan. tinggi = px pada kanvas 2000 x 1414.
+    // Kosongkan [] untuk memakai lambang Muda KKA Expo.
+    logo: [
+      { src: "assets/logo-yayasan.png", tinggi: 72 },
+      { src: "assets/logo-sekolah.png", tinggi: 72 },
+      { src: "assets/logo-kemendikdasmen-bbgtk.png", tinggi: 62 },
+      { src: "assets/logo-merdeka.png", tinggi: 54 }
+    ],
+    jarakLogo: 44,
 
     penandatangan: [
       {

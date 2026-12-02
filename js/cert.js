@@ -70,23 +70,14 @@ window.Cert = (function () {
     ctx.restore();
   }
 
-  function drawLogo(ctx, img, x, cy, maxH, maxW, align) {
-    if (!img) return;
-    let h = maxH, w = img.width * (h / img.height);
-    if (w > maxW) { w = maxW; h = img.height * (w / img.width); }
-    ctx.drawImage(img, align === "right" ? x - w : x, cy - h / 2, w, h);
-  }
-
   /* data: {nama, instansi, jabatan, nomor} ; cfg: APP_CONFIG */
   async function render(data, cfg) {
     await ensureFonts();
     const A = cfg.acara, S = cfg.sertifikat;
-    const tengahSrc = S.logoTengah || [];
-    const [logoL, logoR, ...rest] = await Promise.all([
-      loadImg(S.logoKiri), loadImg(S.logoKanan), ...tengahSrc.map(loadImg), ...S.penandatangan.map((p) => loadImg(p.ttd))
-    ]);
-    const logoMid = rest.slice(0, tengahSrc.length).filter(Boolean);
-    const ttds = rest.slice(tengahSrc.length);
+    const logoList = S.logo || [];
+    const loaded = await Promise.all([...logoList.map((l) => loadImg(l.src)), ...S.penandatangan.map((p) => loadImg(p.ttd))]);
+    const logos = loaded.slice(0, logoList.length).map((im, i) => im && { im, h: logoList[i].tinggi || 64 }).filter(Boolean);
+    const ttds = loaded.slice(logoList.length);
 
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -100,14 +91,12 @@ window.Cert = (function () {
     ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.strokeRect(70, 70, W - 140, H - 140);
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(88, 88, W - 176, H - 176);
 
-    // logo + lambang
-    drawLogo(ctx, logoL, 150, 205, S.logoKiriTinggi || 100, 640, "left");
-    drawLogo(ctx, logoR, W - 150, 205, S.logoKananTinggi || 80, 640, "right");
-    if (logoMid.length) {
-      const h = S.logoTengahTinggi || 130, gap = 36;
-      const ws = logoMid.map((im) => im.width * (h / im.height));
+    // deretan logo di tengah atas (atau lambang acara bila tidak ada logo)
+    if (logos.length) {
+      const gap = S.jarakLogo || 44, cy = 190;
+      const ws = logos.map((l) => l.im.width * (l.h / l.im.height));
       let x = W / 2 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2;
-      logoMid.forEach((im, i) => { ctx.drawImage(im, x, 205 - h / 2, ws[i], h); x += ws[i] + gap; });
+      logos.forEach((l, k) => { ctx.drawImage(l.im, x, cy - l.h / 2, ws[k], l.h); x += ws[k] + gap; });
     } else {
       emblem(ctx, W / 2, 205, 68);
     }
