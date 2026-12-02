@@ -127,7 +127,8 @@ window.Cert = (function () {
     const A = cfg.acara, S = cfg.sertifikat;
     const logoList = S.logo || [];
     const loaded = await Promise.all([...logoList.map((l) => loadImg(l.src)), ...S.penandatangan.map((p) => loadImg(p.ttd))]);
-    const logos = loaded.slice(0, logoList.length).map((im, i) => im && { im, h: logoList[i].tinggi || 64 }).filter(Boolean);
+    // item deretan: logo, atau garis pemisah ({ pemisah: true })
+    const logos = logoList.map((l, i) => l.pemisah ? { sep: true, h: l.tinggi || 64 } : (loaded[i] && { im: loaded[i], h: l.tinggi || 64 })).filter(Boolean);
     const ttds = loaded.slice(logoList.length);
 
     const c = document.createElement("canvas");
@@ -144,11 +145,15 @@ window.Cert = (function () {
     ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.strokeRect(88, 88, W - 176, H - 176);
 
     // deretan logo di tengah atas (atau lambang acara bila tidak ada logo)
-    if (logos.length) {
-      const gap = S.jarakLogo || 44, cy = 190;
-      const ws = logos.map((l) => l.im.width * (l.h / l.im.height));
+    if (logos.some((l) => !l.sep)) {
+      const gap = S.jarakLogo || 44, cy = 190, SEP_W = 4;
+      const ws = logos.map((l) => l.sep ? SEP_W : l.im.width * (l.h / l.im.height));
       let x = W / 2 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2;
-      logos.forEach((l, k) => { ctx.drawImage(l.im, x, cy - l.h / 2, ws[k], l.h); x += ws[k] + gap; });
+      logos.forEach((l, k) => {
+        if (l.sep) { ctx.fillStyle = S.warnaPemisah || "#034DD0"; ctx.fillRect(x, cy - l.h / 2, SEP_W, l.h); }
+        else ctx.drawImage(l.im, x, cy - l.h / 2, ws[k], l.h);
+        x += ws[k] + gap;
+      });
     } else {
       emblem(ctx, W / 2, 205, 68);
     }

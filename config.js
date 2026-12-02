@@ -37,10 +37,13 @@ window.APP_CONFIG = {
     logo: [
       { src: "assets/logo-yayasan.png", tinggi: 72 },
       { src: "assets/logo-sekolah.png", tinggi: 72 },
+      { pemisah: true, tinggi: 64 },
       { src: "assets/logo-kemendikdasmen-bbgtk.png", tinggi: 62 },
+      { pemisah: true, tinggi: 64 },
       { src: "assets/logo-merdeka.png", tinggi: 54 }
     ],
-    jarakLogo: 44,
+    jarakLogo: 36,
+    warnaPemisah: "#034DD0",  // warna garis pemisah antarlogo
     latar: true,           // false = sertifikat polos tanpa motif latar
 
     penandatangan: [
