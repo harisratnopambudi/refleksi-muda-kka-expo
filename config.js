@@ -49,7 +49,7 @@ window.APP_CONFIG = {
         jabatan: "Kepala SDS Plus 2 Al-Muhajirin",
         nama: "Hj. Lia Yulindaria, S.P., S.Pd., M.Pd.",
         nip: "NIY 07699114",     // opsional; kosongkan bila tidak ada
-        ttd: ""                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
+        ttd: "assets/ttd-kepsek.png"                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
       },
       {
         keterangan: "Purwakarta, 2 Desember 2026",

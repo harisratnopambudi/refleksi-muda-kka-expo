@@ -191,8 +191,9 @@ window.Cert = (function () {
       ctx.fillText(p.keterangan || "", cx, top);
       ctx.fillText(p.jabatan || "", cx, top + 40);
       if (ttds[i]) {
-        const h = 100, w = ttds[i].width * (h / ttds[i].height);
-        ctx.drawImage(ttds[i], cx - w / 2, top + 56, w, h);
+        let h = 100, w = ttds[i].width * (h / ttds[i].height);
+        if (w > 440) { w = 440; h = ttds[i].height * (w / ttds[i].width); }
+        ctx.drawImage(ttds[i], cx - w / 2, top + 108 - h / 2, w, h);
       }
       ctx.font = `700 30px ${SANS}`;
       ctx.fillText(p.nama || "", cx, top + 196);
