@@ -13,6 +13,19 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);backg
 .wrap{max-width:720px;margin:0 auto;padding:24px 16px 56px}
 .wrap.wide{max-width:1200px}
 header.hero{padding:8px 0 20px}
+.logos{display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.logos .grp{display:flex;align-items:center;gap:20px}
+.logos img{display:block;width:auto}
+.logos .sep{display:block;width:1.6px;height:36px;background:#044CCC;flex-shrink:0}
+.l-yay,.l-sek{height:46px}.l-kem{height:38px}.l-mer{height:33px}
+@media (max-width:700px){
+  .logos{flex-direction:column;gap:12px}
+  .logos>.sep{display:none}
+  .logos .grp{gap:3.2vw}
+  .l-yay,.l-sek{height:44px}
+  .l-kem{height:7vw;max-height:38px}.l-mer{height:6vw;max-height:33px}
+  .logos .grp .sep{height:5.6vw;max-height:36px}
+}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:28px;line-height:1.15;margin:6px 0 8px;font-weight:800}
 .lead{color:var(--muted);margin:0;font-size:15px}
