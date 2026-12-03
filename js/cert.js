@@ -196,7 +196,7 @@ window.Cert = (function () {
       ctx.fillText(p.keterangan || "", cx, top);
       ctx.fillText(p.jabatan || "", cx, top + 40);
       if (ttds[i]) {
-        let h = 100, w = ttds[i].width * (h / ttds[i].height);
+        let h = S.penandatangan[i].ttdTinggi || 100, w = ttds[i].width * (h / ttds[i].height);
         if (w > 440) { w = 440; h = ttds[i].height * (w / ttds[i].width); }
         ctx.drawImage(ttds[i], cx - w / 2, top + 108 - h / 2, w, h);
       }

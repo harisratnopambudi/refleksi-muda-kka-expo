@@ -61,7 +61,8 @@ window.APP_CONFIG = {
         jabatan: "Ketua Panitia",
         nama: "N. Sri Nurpikawati, S.Pd.",
         nip: "NIY 13699373",
-        ttd: ""
+        ttd: "assets/ttd-ketua.png",
+        ttdTinggi: 140                                 // tinggi gambar ttd di sertifikat (px), bawaan 100
       }
     ]
   },
