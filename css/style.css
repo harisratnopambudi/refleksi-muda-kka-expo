@@ -90,3 +90,16 @@ tr.detail td{background:#FAFBFC}
 .icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:hover{background:var(--soft)}
 @media (max-width:480px){h1{font-size:24px}.card{padding:16px}.star{width:44px;height:44px}}
+
+/* Verifikasi */
+.vstatus{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;margin-bottom:16px}
+.vstatus svg{width:30px;height:30px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vstatus b{display:block;font-size:17px;margin-bottom:2px}
+.vstatus span{font-size:14px;line-height:1.5}
+.vstatus.ok{background:#E3F4E6;color:#1E6B30}
+.vstatus.bad{background:#FDECEC;color:#A61E1E}
+.vlist{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px}
+.vlist dt{color:var(--muted);font-weight:600}
+.vlist dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.vsigner{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.vsigner b{color:var(--ink);font-size:15px}

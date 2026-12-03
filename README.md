@@ -11,6 +11,8 @@ Panitia melihat rekap dan mengunduh CSV lewat `admin.html`.
 | `admin.html` | Halaman panitia: rekap, cari, lihat refleksi, unduh ulang sertifikat, ekspor CSV |
 | `config.js` | **Satu-satunya file yang perlu diubah**: Firebase, data acara, penandatangan, logo, pertanyaan |
 | `js/cert.js` | Pembuat sertifikat (canvas) |
+| `verifikasi.html` | Halaman cek keaslian sertifikat (dibuka dari QR) |
+| `js/qrcode.js` | Pustaka QR (qrcode-generator, MIT) |
 | `js/db.js` | Koneksi Firebase + nomor sertifikat otomatis |
 | `firestore.rules` | Aturan keamanan database |
 | `assets/` | Tempat logo dan gambar tanda tangan (opsional) |
@@ -52,3 +54,12 @@ Di pengelola DNS domain sekolah, tambahkan record:
 | CNAME | `expo` | `harisratnopambudi.github.io.` |
 
 Setelah DNS aktif, centang **Enforce HTTPS** di Settings → Pages, lalu tambahkan `expo.sdplus2almuhajirin.sch.id` di Firebase **Authentication → Settings → Authorized domains**.
+
+## Verifikasi sertifikat (QR)
+
+Dengan `sertifikat.modeTtd: "qr"`, tanda tangan di sertifikat diganti QR. QR membuka
+`verifikasi.html?id=<id>&p=<penandatangan>` yang menampilkan data sertifikat dari koleksi Firestore `sertifikat`
+(nama, instansi, nomor, tanggal, tanpa jawaban refleksi). Sertifikat yang dipalsukan atau QR yang disalin ke dokumen lain
+tidak akan cocok dengan data ini. Ganti ke `"gambar"` bila ingin memakai gambar tanda tangan.
+
+Penting: pasang ulang `firestore.rules` terbaru (ada aturan baru untuk koleksi `sertifikat`).

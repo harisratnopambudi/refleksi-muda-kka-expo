@@ -34,6 +34,16 @@ window.DB = (function () {
         nomor: nomorDari(urut),
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
+      // Data publik minimal untuk halaman verifikasi (tanpa jawaban refleksi)
+      tx.set(db.collection("sertifikat").doc(docRef.id), {
+        nama: entry.nama,
+        instansi: entry.instansi,
+        jabatan: entry.jabatan,
+        nomor: nomorDari(urut),
+        acara: cfg.acara.nama,
+        tanggal: cfg.acara.tanggal,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
     });
     return { id: docRef.id, nomor: nomorDari(urut) };
   }
@@ -44,5 +54,15 @@ window.DB = (function () {
     return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   }
 
-  return { demo, saveReflection, listReflections, auth: () => auth };
+  /* Ambil data sertifikat publik untuk verifikasi. null bila tidak ada. */
+  async function getCertificate(id) {
+    if (demo) {
+      return id === "demo" ? { nama: "Contoh Peserta, S.Pd.", instansi: cfg.sekolah[0], jabatan: "Guru",
+        nomor: cfg.sertifikat.nomorTetap, acara: cfg.acara.nama, tanggal: cfg.acara.tanggal } : null;
+    }
+    const snap = await db.collection("sertifikat").doc(id).get();
+    return snap.exists ? snap.data() : null;
+  }
+
+  return { demo, saveReflection, listReflections, getCertificate, auth: () => auth };
 })();

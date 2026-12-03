@@ -24,8 +24,14 @@ window.APP_CONFIG = {
     tanggal: "9 Desember 2026"
   },
 
+  /* Alamat situs (dipakai di QR verifikasi sertifikat) */
+  situs: "https://expo.sdplus2almuhajirin.sch.id/",
+
   /* 3. SERTIFIKAT */
   sertifikat: {
+    // "qr"     : tanda tangan diganti QR verifikasi keaslian (disarankan, tidak bisa disalin-pakai)
+    // "gambar" : memakai gambar tanda tangan (file di kolom ttd)
+    modeTtd: "qr",
     // Nomor sertifikat resmi, sama untuk semua peserta.
     // Kosongkan ("") bila ingin nomor urut otomatis: 001/<akhiranNomor>.
     nomorTetap: "421.2/856-Dikdas/2026",

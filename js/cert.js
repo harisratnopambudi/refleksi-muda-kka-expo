@@ -130,6 +130,7 @@ window.Cert = (function () {
     // item deretan: logo, atau garis pemisah ({ pemisah: true })
     const logos = logoList.map((l, i) => l.pemisah ? { sep: true, h: l.tinggi || 64 } : (loaded[i] && { im: loaded[i], h: l.tinggi || 64 })).filter(Boolean);
     const ttds = loaded.slice(logoList.length);
+    const pakaiQR = S.modeTtd === "qr" && data.id;
 
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -195,7 +196,9 @@ window.Cert = (function () {
       ctx.fillStyle = INK; ctx.font = `400 28px ${SANS}`;
       ctx.fillText(p.keterangan || "", cx, top);
       ctx.fillText(p.jabatan || "", cx, top + 40);
-      if (ttds[i]) {
+      if (pakaiQR) {
+        drawQR(ctx, verifyUrl(cfg, data.id, i), cx, top + 114, 118);
+      } else if (ttds[i]) {
         let h = S.penandatangan[i].ttdTinggi || 100, w = ttds[i].width * (h / ttds[i].height);
         if (w > 440) { w = 440; h = ttds[i].height * (w / ttds[i].width); }
         ctx.drawImage(ttds[i], cx - w / 2, top + 108 - h / 2, w, h);
@@ -208,7 +211,31 @@ window.Cert = (function () {
       if (p.nip) { ctx.font = `400 26px ${SANS}`; ctx.fillText(p.nip, cx, top + 240); }
     });
 
+    if (pakaiQR) {
+      ctx.fillStyle = MUTED; ctx.font = `400 21px ${SANS}`;
+      const host = (cfg.situs || location.origin).replace(/^https?:\/\//, "").replace(/\/$/, "");
+      ctx.fillText(`Ditandatangani secara elektronik. Pindai kode QR untuk memeriksa keaslian sertifikat di ${host}`, W / 2, 1322);
+    }
+
     return c;
+  }
+
+  function verifyUrl(cfg, id, p) {
+    const base = cfg.situs || new URL(".", location.href).href;
+    return `${base.replace(/\/?$/, "/")}verifikasi.html?id=${encodeURIComponent(id)}&p=${p}`;
+  }
+
+  // Gambar QR (qrcode-generator) di tengah (cx, cy) dengan sisi `size` px.
+  function drawQR(ctx, text, cx, cy, size) {
+    if (typeof qrcode !== "function") return;
+    const qr = qrcode(0, "M"); qr.addData(text); qr.make();
+    const n = qr.getModuleCount(), quiet = 2, cell = size / (n + quiet * 2);
+    const x0 = cx - size / 2, y0 = cy - size / 2;
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x0, y0, size, size);
+    ctx.fillStyle = "#1F2433";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect(Math.floor(x0 + (c + quiet) * cell), Math.floor(y0 + (r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+    }
   }
 
   function safeName(s) { return (s || "sertifikat").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "_").slice(0, 60); }

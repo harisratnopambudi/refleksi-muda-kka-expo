@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifikasi Sertifikat · Muda KKA Expo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261203d">
+<style id="logo-css">
+.logos{display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.logos .grp{display:flex;align-items:center;gap:20px}
+.logos img{display:block;width:auto}
+.logos .sep{display:block;width:1.6px;height:36px;background:#044CCC;flex-shrink:0}
+.l-yay,.l-sek{height:46px}.l-kem{height:38px}.l-mer{height:33px}
+@media (max-width:700px){
+  .logos{flex-direction:column;gap:12px}
+  .logos>.sep{display:none}
+  .logos .grp{gap:3.2vw}
+  .l-yay,.l-sek{height:44px}
+  .l-kem{height:7vw;max-height:38px}.l-mer{height:6vw;max-height:33px}
+  .logos .grp .sep{height:5.6vw;max-height:36px}
+}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<main class="wrap">
+  <div class="logos">
+    <div class="grp">
+      <img class="l-yay" height="46" style="max-height:46px;width:auto" src="assets/logo-yayasan.png" alt="Logo Yayasan Al-Muhajirin Purwakarta">
+      <img class="l-sek" height="46" style="max-height:46px;width:auto" src="assets/logo-sekolah.png" alt="Logo SDS PLUS 2 ALMUHAJIRIN">
+    </div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="grp">
+      <img class="l-kem" height="38" style="max-height:38px;width:auto" src="assets/logo-kemendikdasmen-bbgtk.png" alt="Logo Kemendikdasmen BBGTK Jawa Barat">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="l-mer" height="33" style="max-height:33px;width:auto" src="assets/logo-merdeka.png" alt="Logo Kurikulum Merdeka">
+    </div>
+  </div>
+  <header class="hero">
+    <div class="kicker">Verifikasi E-Sertifikat</div>
+    <h1>Muda KKA Expo</h1>
+    <p class="lead">Halaman ini memeriksa keaslian sertifikat yang diterbitkan SDS PLUS 2 ALMUHAJIRIN.</p>
+  </header>
+
+  <section id="loading" class="card"><p class="lead" style="margin:0">Memeriksa sertifikat...</p></section>
+
+  <section id="valid" class="card hidden">
+    <div class="vstatus ok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>
+      <div><b>Sertifikat asli</b><span>Tercatat di sistem panitia Muda KKA Expo.</span></div>
+    </div>
+    <dl class="vlist">
+      <dt>Nama</dt><dd id="vNama"></dd>
+      <dt>Instansi</dt><dd id="vInstansi"></dd>
+      <dt>Sebagai</dt><dd id="vJabatan"></dd>
+      <dt>Nomor</dt><dd id="vNomor"></dd>
+      <dt>Kegiatan</dt><dd id="vAcara"></dd>
+      <dt>Diterbitkan</dt><dd id="vWaktu"></dd>
+    </dl>
+    <div id="vSigner" class="vsigner hidden">
+      <span>Ditandatangani secara elektronik oleh</span>
+      <b id="vSNama"></b>
+      <span id="vSJab"></span>
+    </div>
+  </section>
+
+  <section id="invalid" class="card hidden">
+    <div class="vstatus bad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+      <div><b>Sertifikat tidak ditemukan</b><span>Kode pada QR tidak tercatat. Sertifikat ini kemungkinan bukan terbitan panitia, atau tautannya terpotong.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js?v=20261203d"></script>
+<script src="js/db.js?v=20261203d"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG, $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const id = q.get("id"), p = parseInt(q.get("p"), 10);
+  $("foot").textContent = `${C.acara.penyelenggara} · ${C.acara.kota}, ${C.acara.tanggal}`;
+  const show = (el) => { $("loading").classList.add("hidden"); $(el).classList.remove("hidden"); };
+
+  if (!id) { show("invalid"); return; }
+  DB.getCertificate(id).then((d) => {
+    if (!d) { show("invalid"); return; }
+    $("vNama").textContent = d.nama;
+    $("vInstansi").textContent = d.instansi;
+    $("vJabatan").textContent = d.jabatan || C.sertifikat.sebagai;
+    $("vNomor").textContent = d.nomor;
+    $("vAcara").textContent = `${d.acara || C.acara.nama}, ${d.tanggal || C.acara.tanggal}`;
+    const t = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate() : null;
+    $("vWaktu").textContent = t ? t.toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" }) : (d.tanggal || C.acara.tanggal);
+    const s = C.sertifikat.penandatangan[p];
+    if (s) { $("vSNama").textContent = s.nama; $("vSJab").textContent = s.jabatan; $("vSigner").classList.remove("hidden"); }
+    show("valid");
+  }).catch((e) => { console.error(e); show("invalid"); });
+})();
+</script>
+</body>
+</html>

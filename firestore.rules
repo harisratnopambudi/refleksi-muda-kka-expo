@@ -24,6 +24,18 @@ service cloud.firestore {
       allow update, delete: if isPanitia();
     }
 
+    // Data publik sertifikat untuk halaman verifikasi.
+    // Hanya bisa dibaca per ID (dari QR), tidak bisa didaftar/diunduh semua.
+    match /sertifikat/{id} {
+      allow get: if true;
+      allow list: if isPanitia();
+      allow create: if existsAfter(/databases/$(database)/documents/refleksi/$(id))
+        && request.resource.data.nama == getAfter(/databases/$(database)/documents/refleksi/$(id)).data.nama
+        && request.resource.data.instansi == getAfter(/databases/$(database)/documents/refleksi/$(id)).data.instansi
+        && !exists(/databases/$(database)/documents/sertifikat/$(id));
+      allow update, delete: if isPanitia();
+    }
+
     // Penghitung nomor sertifikat: hanya boleh naik satu per satu.
     match /meta/sertifikat {
       allow read: if true;
