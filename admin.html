@@ -79,7 +79,7 @@
     <div class="notice info" id="belumBox" style="display:none"></div>
     <div class="table-box">
       <table>
-        <thead><tr><th>No. Sertifikat</th><th>Nama</th><th>Instansi</th><th>Jabatan</th><th>Nilai</th><th>Waktu</th><th></th></tr></thead>
+        <thead><tr><th>No</th><th>Nama</th><th>Instansi</th><th>Jabatan</th><th>Nilai</th><th>Waktu</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -150,7 +150,7 @@
     if (!list.length) { tb.innerHTML = '<tr><td colspan="7">Belum ada data.</td></tr>'; return; }
     list.forEach((d) => {
       const tr = document.createElement("tr");
-      [d.nomor, d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt)].forEach((v) => tr.appendChild(td(v)));
+      [d.urut ?? "", d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt)].forEach((v) => tr.appendChild(td(v)));
       const act = document.createElement("td");
       act.style.whiteSpace = "nowrap";
       const bView = document.createElement("button"); bView.className = "icon-btn"; bView.type = "button";
@@ -177,12 +177,12 @@
   }
 
   $("csv").addEventListener("click", () => {
-    const head = ["No. Sertifikat", "Nama", "Instansi", "Jabatan", "Nilai", "Waktu", ...C.pertanyaan];
+    const head = ["No", "No. Sertifikat", "Nama", "Instansi", "Jabatan", "Nilai", "Waktu", ...C.pertanyaan];
     const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
     const lines = [head.map(esc).join(";")];
     data.slice().reverse().forEach((d) => {
       const ans = C.pertanyaan.map((q, i) => (d.jawaban && d.jawaban[i] ? d.jawaban[i].jawaban : ""));
-      lines.push([d.nomor, d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt), ...ans].map(esc).join(";"));
+      lines.push([d.urut ?? "", d.nomor, d.nama, d.instansi, d.jabatan, d.rating, fmt(d.createdAt), ...ans].map(esc).join(";"));
     });
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);

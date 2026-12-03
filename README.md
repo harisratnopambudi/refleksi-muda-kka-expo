@@ -32,11 +32,11 @@ Selama `firebase.apiKey` di `config.js` masih kosong, web berjalan dalam **mode 
 - `nip` → opsional, kosongkan bila tidak ada.
 - `ttd` → opsional, gambar tanda tangan PNG berlatar transparan, misal `assets/ttd-kepsek.png`.
 - `logoKiri` / `logoKanan` → opsional, misal `assets/logo-sekolah.png`.
-- `akhiranNomor` → format nomor: `001/MKE/SDSP2/XII/2026`, angka depan urut otomatis.
+- `nomorTetap` → nomor resmi yang tercetak di semua sertifikat (`421.2/856-Dikdas/2026`). Kosongkan untuk memakai nomor urut otomatis `001/<akhiranNomor>`.
 
 ## Catatan
 
-- Nomor sertifikat dibuat urut lewat transaksi Firestore, aman walau banyak peserta mengirim bersamaan.
+- Nomor urut peserta (`urut`) tetap dicatat lewat transaksi Firestore, aman walau banyak peserta mengirim bersamaan.
 - Peserta yang membuka ulang web di HP yang sama bisa mengunduh lagi sertifikatnya (tersimpan di perangkat).
 - Bila peserta kehilangan sertifikat, panitia bisa mengunduh ulang dari `admin.html` (tombol **Sertifikat**).
 - CSV memakai pemisah titik koma (`;`) agar langsung rapi saat dibuka di Excel berbahasa Indonesia.

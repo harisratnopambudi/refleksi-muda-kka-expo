@@ -26,7 +26,9 @@ window.APP_CONFIG = {
 
   /* 3. SERTIFIKAT */
   sertifikat: {
-    // Nomor: 001/MKE/SDSP2/XII/2026  (angka urut otomatis + akhiran ini)
+    // Nomor sertifikat resmi, sama untuk semua peserta.
+    // Kosongkan ("") bila ingin nomor urut otomatis: 001/<akhiranNomor>.
+    nomorTetap: "421.2/856-Dikdas/2026",
     akhiranNomor: "MKE/SDSP2/XII/2026",
     sebagai: "Peserta",
     // Kalimat isi. {acara}, {subjudul}, {penyelenggara}, {tanggal} diganti otomatis.

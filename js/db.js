@@ -13,10 +13,12 @@ window.DB = (function () {
   function pad(n) { return String(n).padStart(3, "0"); }
 
   /* Simpan refleksi + ambil nomor sertifikat urut (transaksi, aman dipakai bersamaan). */
+  const nomorDari = (urut) => cfg.sertifikat.nomorTetap || `${pad(urut)}/${cfg.sertifikat.akhiranNomor}`;
+
   async function saveReflection(entry) {
     if (demo) {
       await new Promise((r) => setTimeout(r, 500));
-      return { id: "demo", nomor: `DEMO/${cfg.sertifikat.akhiranNomor}` };
+      return { id: "demo", nomor: cfg.sertifikat.nomorTetap || `DEMO/${cfg.sertifikat.akhiranNomor}` };
     }
     const counterRef = db.collection("meta").doc("sertifikat");
     const docRef = db.collection("refleksi").doc();
@@ -29,11 +31,11 @@ window.DB = (function () {
       tx.set(docRef, {
         ...entry,
         urut,
-        nomor: `${pad(urut)}/${cfg.sertifikat.akhiranNomor}`,
+        nomor: nomorDari(urut),
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     });
-    return { id: docRef.id, nomor: `${pad(urut)}/${cfg.sertifikat.akhiranNomor}` };
+    return { id: docRef.id, nomor: nomorDari(urut) };
   }
 
   async function listReflections() {
