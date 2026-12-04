@@ -65,14 +65,14 @@ window.APP_CONFIG = {
         keterangan: "Mengetahui,",
         jabatan: "Kepala SDS PLUS 2 ALMUHAJIRIN",
         nama: "Hj. Lia Yulindaria, S.P., S.Pd., M.Pd.",
-        nip: "NIY 07699114",     // opsional; kosongkan bila tidak ada
+        nip: "NIY. 07699114",     // opsional; kosongkan bila tidak ada
         ttd: "assets/ttd-kepsek.png"                  // opsional, gambar tanda tangan PNG transparan, contoh "assets/ttd-kepsek.png"
       },
       {
         keterangan: "Purwakarta, 9 Desember 2026",
         jabatan: "Ketua Panitia",
         nama: "N. Sri Nurpikawati, S.Pd.",
-        nip: "NIY 13699373",
+        nip: "NIY. 13699373",
         ttd: "assets/ttd-ketua.png",
         ttdTinggi: 140                                 // tinggi gambar ttd di sertifikat (px), bawaan 100
       }

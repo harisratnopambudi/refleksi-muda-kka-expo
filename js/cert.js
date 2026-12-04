@@ -211,11 +211,6 @@ window.Cert = (function () {
       if (p.nip) { ctx.font = `400 26px ${SANS}`; ctx.fillText(p.nip, cx, top + 240); }
     });
 
-    if (pakaiQR) {
-      ctx.fillStyle = MUTED; ctx.font = `400 21px ${SANS}`;
-      const host = (cfg.situs || location.origin).replace(/^https?:\/\//, "").replace(/\/$/, "");
-      ctx.fillText(`Ditandatangani secara elektronik. Pindai kode QR untuk memeriksa keaslian sertifikat di ${host}`, W / 2, 1322);
-    }
 
     return c;
   }
