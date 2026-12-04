@@ -25,7 +25,9 @@ window.APP_CONFIG = {
   },
 
   /* Alamat situs (dipakai di QR verifikasi sertifikat) */
-  situs: "https://expo.sdplus2almuhajirin.sch.id/",
+  // Kosong = QR memakai alamat situs yang sedang dibuka (untuk uji coba di GitHub Pages).
+  // Isi "https://expo.sdplus2almuhajirin.sch.id/" setelah domain sekolah aktif.
+  situs: "",
 
   /* 3. SERTIFIKAT */
   sertifikat: {
