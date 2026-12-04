@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261203d">
+<link rel="stylesheet" href="css/style.css?v=20261204a">
 <style id="logo-css">
-.logos{display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-.logos .grp{display:flex;align-items:center;gap:20px}
+.logos{display:flex;align-items:center;justify-content:center;gap:16px;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.logos .grp{display:flex;align-items:center;gap:16px}
 .logos img{display:block;width:auto}
 .logos .sep{display:block;width:1.6px;height:36px;background:#044CCC;flex-shrink:0}
-.l-yay,.l-sek{height:46px}.l-kem{height:38px}.l-mer{height:33px}
+.l-yay,.l-sek{height:42px}.l-dis{height:40px}.l-kem{height:34px}.l-mer{height:29px}
 @media (max-width:700px){
   .logos{flex-direction:column;gap:12px}
   .logos>.sep{display:none}
   .logos .grp{gap:3.2vw}
-  .l-yay,.l-sek{height:44px}
+  .l-yay,.l-sek{height:42px}.l-dis{height:40px}
   .l-kem{height:7vw;max-height:38px}.l-mer{height:6vw;max-height:33px}
   .logos .grp .sep{height:5.6vw;max-height:36px}
 }
@@ -30,14 +30,16 @@
 <main class="wrap wide">
   <div class="logos">
     <div class="grp">
-      <img class="l-yay" height="46" style="max-height:46px;width:auto" src="assets/logo-yayasan.png" alt="Logo Yayasan Al-Muhajirin Purwakarta">
-      <img class="l-sek" height="46" style="max-height:46px;width:auto" src="assets/logo-sekolah.png" alt="Logo SDS PLUS 2 ALMUHAJIRIN">
+      <img class="l-yay" height="42" style="max-height:42px;width:auto" src="assets/logo-yayasan.png" alt="Logo Yayasan Al-Muhajirin Purwakarta">
+      <img class="l-sek" height="42" style="max-height:42px;width:auto" src="assets/logo-sekolah.png" alt="Logo SDS PLUS 2 ALMUHAJIRIN">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="l-dis" height="40" style="max-height:40px;width:auto" src="assets/logo-disdik.png" alt="Logo Dinas Pendidikan Kabupaten Purwakarta">
     </div>
     <span class="sep" aria-hidden="true"></span>
     <div class="grp">
-      <img class="l-kem" height="38" style="max-height:38px;width:auto" src="assets/logo-kemendikdasmen-bbgtk.png" alt="Logo Kemendikdasmen BBGTK Jawa Barat">
+      <img class="l-kem" height="34" style="max-height:34px;width:auto" src="assets/logo-kemendikdasmen-bbgtk.png" alt="Logo Kemendikdasmen BBGTK Jawa Barat">
       <span class="sep" aria-hidden="true"></span>
-      <img class="l-mer" height="33" style="max-height:33px;width:auto" src="assets/logo-merdeka.png" alt="Logo Kurikulum Merdeka">
+      <img class="l-mer" height="29" style="max-height:29px;width:auto" src="assets/logo-merdeka.png" alt="Logo Kurikulum Merdeka">
     </div>
   </div>
   <header class="hero">
@@ -90,10 +92,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=20261203d"></script>
-<script src="js/db.js?v=20261203d"></script>
-<script src="js/qrcode.js?v=20261203d"></script>
-<script src="js/cert.js?v=20261203d"></script>
+<script src="config.js?v=20261204a"></script>
+<script src="js/db.js?v=20261204a"></script>
+<script src="js/qrcode.js?v=20261204a"></script>
+<script src="js/cert.js?v=20261204a"></script>
 <script>
 (function () {
   const C = window.APP_CONFIG;

@@ -46,6 +46,8 @@ window.APP_CONFIG = {
       { src: "assets/logo-yayasan.png", tinggi: 72 },
       { src: "assets/logo-sekolah.png", tinggi: 72 },
       { pemisah: true, tinggi: 50 },
+      { src: "assets/logo-disdik.png", tinggi: 64 },
+      { pemisah: true, tinggi: 50 },
       { src: "assets/logo-kemendikdasmen-bbgtk.png", tinggi: 62 },
       { pemisah: true, tinggi: 50 },
       { src: "assets/logo-merdeka.png", tinggi: 54 }
