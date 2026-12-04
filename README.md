@@ -1,4 +1,4 @@
-# Web Refleksi & E-Sertifikat Muda KKA Expo
+# Web Refleksi & E-Sertifikat MUDA EXPO
 
 Peserta mengisi identitas dan refleksi, lalu langsung mengunduh e-sertifikat (PDF/PNG) atas nama masing-masing.
 Panitia melihat rekap dan mengunduh CSV lewat `admin.html`.

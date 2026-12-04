@@ -1,5 +1,5 @@
 /* =========================================================
-   KONFIGURASI WEB REFLEKSI & E-SERTIFIKAT MUDA KKA EXPO
+   KONFIGURASI WEB REFLEKSI & E-SERTIFIKAT MUDA EXPO
    Ubah isi file ini saja; file lain tidak perlu disentuh.
    ========================================================= */
 window.APP_CONFIG = {
@@ -17,7 +17,7 @@ window.APP_CONFIG = {
 
   /* 2. DATA ACARA */
   acara: {
-    nama: "Muda KKA Expo",
+    nama: "MUDA EXPO",
     subjudul: "Pameran Interaktif Pengimbasan Pembelajaran Mendalam serta Koding dan Kecerdasan Artifisial",
     penyelenggara: "SDS PLUS 2 ALMUHAJIRIN",
     kota: "Purwakarta",
@@ -41,7 +41,7 @@ window.APP_CONFIG = {
     isi: "atas partisipasinya dalam kegiatan {acara}: {subjudul}, yang diselenggarakan oleh {penyelenggara} pada {tanggal}.",
 
     // Logo berderet di tengah atas, urut kiri ke kanan. tinggi = px pada kanvas 2000 x 1414.
-    // Kosongkan [] untuk memakai lambang Muda KKA Expo.
+    // Kosongkan [] untuk memakai lambang MUDA EXPO.
     logo: [
       { src: "assets/logo-yayasan.png", tinggi: 72 },
       { src: "assets/logo-sekolah.png", tinggi: 72 },
@@ -83,7 +83,7 @@ window.APP_CONFIG = {
   ],
   jabatan: ["Kepala Sekolah", "Guru", "Lainnya"],
   pertanyaan: [
-    "Praktik baik apa yang paling berkesan bagi Bapak/Ibu dari Muda KKA Expo?",
+    "Praktik baik apa yang paling berkesan bagi Bapak/Ibu dari MUDA EXPO?",
     "Apa yang akan Bapak/Ibu coba terapkan di sekolah setelah kegiatan ini?",
     "Dukungan apa yang Bapak/Ibu butuhkan untuk menerapkannya?"
   ],
