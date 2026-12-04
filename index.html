@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261204a">
+<link rel="stylesheet" href="css/style.css?v=20261204b">
 <style id="logo-css">
 .logos{display:flex;align-items:center;justify-content:center;gap:16px;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
 .logos .grp{display:flex;align-items:center;gap:16px}
@@ -125,10 +125,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js?v=20261204a"></script>
-<script src="js/db.js?v=20261204a"></script>
-<script src="js/qrcode.js?v=20261204a"></script>
-<script src="js/cert.js?v=20261204a"></script>
+<script src="config.js?v=20261204b"></script>
+<script src="js/db.js?v=20261204b"></script>
+<script src="js/qrcode.js?v=20261204b"></script>
+<script src="js/cert.js?v=20261204b"></script>
 <script>
 (function () {
   const C = window.APP_CONFIG;
@@ -228,7 +228,16 @@
       await showResult(data);
     } catch (err) {
       console.error(err);
-      $("e_submit").textContent = "Gagal mengirim. Periksa koneksi internet lalu coba lagi.";
+      const code = (err && err.code) || "";
+      const pesan = {
+        "permission-denied": "Gagal menyimpan: database menolak data. Aturan (Rules) Firestore belum dipasang atau belum versi terbaru.",
+        "not-found": "Gagal menyimpan: database Firestore belum dibuat di Firebase Console.",
+        "failed-precondition": "Gagal menyimpan: database Firestore belum siap (belum dibuat atau masih diproses).",
+        "unavailable": "Gagal mengirim: koneksi ke server terputus. Periksa internet lalu coba lagi.",
+        "unauthenticated": "Gagal menyimpan: akses ke database ditolak.",
+        "invalid-argument": "Gagal menyimpan: ada isian yang tidak sesuai. Periksa kembali isian."
+      }[code] || "Gagal mengirim. Periksa koneksi internet lalu coba lagi.";
+      $("e_submit").textContent = `${pesan}${code ? " (kode: " + code + ")" : ""}`;
     } finally {
       btn.disabled = false; btn.lastChild.textContent = " Kirim refleksi dan buat sertifikat";
     }
